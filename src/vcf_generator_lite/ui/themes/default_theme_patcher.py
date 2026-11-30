@@ -19,6 +19,11 @@ class DefaultThemePatcher(BaseThemePatcher):
         self._patch_legacy_widgets()
 
     def _patch_treeview_rowheight(self) -> None:
+        """
+        修补树视图行高。
+
+        默认情况下行高不会跟随字体自动缩放，必须手动处理。
+        """
         if self.style.lookup("Treeview", "rowheight"):
             return
         treeview_font_metrics = lookup_font(self.style, "Treeview", "font", default="TkDefaultFont").metrics()
