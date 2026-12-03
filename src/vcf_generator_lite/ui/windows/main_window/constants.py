@@ -1,2 +1,4 @@
 ACCELERATOR_GENERATE = "Ctrl+G"
 ACCELERATOR_GENERATE_AQUA = "⌃G"
+PROGRESS_POLL_MS = 50
+"""生成期间刷新进度的间隔（毫秒）。"""

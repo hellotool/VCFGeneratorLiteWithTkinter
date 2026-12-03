@@ -19,6 +19,7 @@ from vcf_generator_lite.core.vcf_generator import (
 from vcf_generator_lite.ui.app_text import app_name
 from vcf_generator_lite.ui.windows.base_window.constants import EVENT_EXIT
 from vcf_generator_lite.ui.windows.base_window.windows import EnhancedTk
+from vcf_generator_lite.ui.windows.main_window.constants import PROGRESS_POLL_MS
 from vcf_generator_lite.ui.windows.main_window.layout import MainLayout
 from vcf_generator_lite.ui.windows.main_window.menu_bar import MainMenuBar
 from vcf_generator_lite.ui.windows.main_window.message_boxes import (
@@ -39,9 +40,6 @@ if TYPE_CHECKING:
     from vcf_generator_lite.models.phone_detector import PhoneDetector
 
 _logger = logging.getLogger(__name__)
-
-_PROGRESS_POLL_MS = 50
-"""生成期间刷新进度的间隔（毫秒）。"""
 
 
 class Generation(NamedTuple):
@@ -243,7 +241,7 @@ class VCFGeneratorLiteApp(EnhancedTk, MainMenuBar.Listener, MainLayout.Listener)
 
     def _schedule_progress_poll(self):
         if self._progress_poll_id is None:
-            self._progress_poll_id = self.after(_PROGRESS_POLL_MS, self._poll_generation)
+            self._progress_poll_id = self.after(PROGRESS_POLL_MS, self._poll_generation)
 
     def _cancel_progress_poll(self):
         if self._progress_poll_id is not None:
