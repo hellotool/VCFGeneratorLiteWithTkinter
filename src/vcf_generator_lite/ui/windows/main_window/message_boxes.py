@@ -24,7 +24,7 @@ def show_save_file_permission_denied_dialog(parent: Misc):
 
 def _format_generation_detail(generate_result: GenerationResult) -> str:
     return pgettext(
-        "dialog_generate_detail.detail",
+        "dialog_generate_result.detail",
         """Count: {count:n}
 Time elapsed: {time:.3f}s""",
     ).format(

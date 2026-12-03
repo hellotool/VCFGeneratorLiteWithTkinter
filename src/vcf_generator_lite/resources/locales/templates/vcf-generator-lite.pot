@@ -558,7 +558,7 @@ msgstr ""
 
 #: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:27
 #, python-brace-format
-msgctxt "dialog_generate_detail.detail"
+msgctxt "dialog_generate_result.detail"
 msgid ""
 "Count: {count:n}\n"
 "Time elapsed: {time:.3f}s"
