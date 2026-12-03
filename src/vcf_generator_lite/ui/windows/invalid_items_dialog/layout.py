@@ -23,9 +23,10 @@ class InvalidItemsLayout(VerticalDialogLayout):
         @abstractmethod
         def on_tree_view_enter(self, id_: int): ...
 
-    def __init__(self, parent: Misc, display_path: str, listener: Listener):
+    def __init__(self, parent: Misc, display_path: str, *, completed: bool, listener: Listener):
         super().__init__()
         self.display_path = display_path
+        self.completed = completed
         self.listener = listener
         self._create_widgets(parent, header_separator=True)
 
@@ -43,12 +44,19 @@ class InvalidItemsLayout(VerticalDialogLayout):
         )
         # 图标间距未严格遵循 Windows 的设计，因为那样会显得过于拥挤
         header_icon.pack(side="left", padx="8.25p", pady="8.25p", anchor="n")
+        if self.completed:
+            header_message = pgettext(
+                "dialog_invalid_items.message", "File exported to {path}, invalid numbers have been ignored."
+            )
+        else:
+            header_message = pgettext(
+                "dialog_invalid_items.message_stopped",
+                "Generation was stopped, the file is incomplete. Invalid numbers have been ignored.",
+            )
         header_label = Label(
             header_frame,
             style="DialogHeaderContent.TLabel",
-            text=pgettext(
-                "dialog_invalid_items.message", "File exported to {path}, invalid numbers have been ignored."
-            ).format(path=self.display_path),
+            text=header_message.format(path=self.display_path),
         )
         enable_auto_wrap(header_label)
         header_label.pack(fill="x", padx=(0, "8.25p"), pady="8.25p", anchor="center", expand=True)

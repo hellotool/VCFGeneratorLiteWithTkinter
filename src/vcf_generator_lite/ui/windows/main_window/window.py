@@ -9,19 +9,26 @@ from types import FrameType
 from typing import TYPE_CHECKING, NamedTuple, TextIO, override
 
 from vcf_generator_lite.core.phone_detector_loader import load_country_phone_detectors
-from vcf_generator_lite.core.vcf_generator import GenerationResult, InvalidItem, PhoneRule, VCFGeneratorTask
+from vcf_generator_lite.core.vcf_generator import (
+    GenerationProgress,
+    GenerationResult,
+    InvalidItem,
+    PhoneRule,
+    VCFGeneratorTask,
+)
 from vcf_generator_lite.ui.app_text import app_name
 from vcf_generator_lite.ui.windows.base_window.constants import EVENT_EXIT
 from vcf_generator_lite.ui.windows.base_window.windows import EnhancedTk
 from vcf_generator_lite.ui.windows.main_window.layout import MainLayout
 from vcf_generator_lite.ui.windows.main_window.menu_bar import MainMenuBar
 from vcf_generator_lite.ui.windows.main_window.message_boxes import (
+    show_generation_stopped_dialog,
     show_generation_success_dialog,
     show_no_phone_formats_selected_dialog,
     show_save_file_os_error_dialog,
     show_save_file_permission_denied_dialog,
 )
-from vcf_generator_lite.ui.windows.main_window.states import GenerationState
+from vcf_generator_lite.ui.windows.main_window.states import ExitReason, GenerationState
 from vcf_generator_lite.ui.windows.message_boxes.about import show_about_message_box
 from vcf_generator_lite.ui.windows.message_boxes.unexpected_error import show_unexpected_error_dialog
 from vcf_generator_lite.utils.i18n.zipapp_gettext import get_default_locales, get_locale_territories
@@ -33,6 +40,9 @@ if TYPE_CHECKING:
 
 _logger = logging.getLogger(__name__)
 
+_PROGRESS_POLL_MS = 50
+"""生成期间刷新进度的间隔（毫秒）。"""
+
 
 class Generation(NamedTuple):
     generator: VCFGeneratorTask
@@ -42,8 +52,10 @@ class Generation(NamedTuple):
 
 class VCFGeneratorLiteApp(EnhancedTk, MainMenuBar.Listener, MainLayout.Listener):
     def __init__(self):
-        self.is_exiting = False
+        self.exit_reason: ExitReason | None = None
         self.current_generation: Generation | None = None
+        self._progress_poll_id: str | None = None
+        self._last_progress: GenerationProgress | None = None
         self.save_vcf_file_name: str = pgettext("window_save_vcf.default_file_name", "My Contacts.vcf")
         self.phone_detectors_dict: dict[str, PhoneDetector] = load_country_phone_detectors()
         self.phone_detectors_list: list[PhoneDetector] = sorted(
@@ -104,10 +116,14 @@ class VCFGeneratorLiteApp(EnhancedTk, MainMenuBar.Listener, MainLayout.Listener)
 
     @override
     def on_exit(self, _event: Event | None = None):
-        self.is_exiting = True
+        if self.exit_reason is None:
+            self.exit_reason = ExitReason.CLOSED
+
         if self.current_generation:
+            # 生成中：保留轮询，等它收尾后在 _on_generation_finished 里销毁窗口
             self._stop_generation()
         else:
+            self._cancel_progress_poll()
             self.destroy()
 
     @override
@@ -184,12 +200,12 @@ class VCFGeneratorLiteApp(EnhancedTk, MainMenuBar.Listener, MainLayout.Listener)
         generator = VCFGeneratorTask(
             input_io=input_text,
             output_io=file_io,
-            progress_listener=self.on_generation_update_progress,
-            result_listener=self.on_generation_result,
             phone_rules=rules,
         )
         self.current_generation = Generation(generator=generator, file=file, file_io=file_io)
+        self._last_progress = None
         generator.start()
+        self._schedule_progress_poll()
 
     def _get_selected_rules(self) -> list[PhoneRule]:
         return list(
@@ -208,46 +224,59 @@ class VCFGeneratorLiteApp(EnhancedTk, MainMenuBar.Listener, MainLayout.Listener)
             else:
                 show_unexpected_error_dialog(generate_result.exception)
         elif len(generate_result.invalid_items) > 0:
-            self._show_generation_invalid_dialog(display_path, generate_result.invalid_items)
-        else:
+            self._show_generation_invalid_dialog(display_path, generate_result)
+        elif generate_result.completed:
             show_generation_success_dialog(self, display_path, generate_result)
+        else:
+            show_generation_stopped_dialog(self, generate_result)
 
-    def _show_generation_invalid_dialog(self, display_path: str, invalid_items: list[InvalidItem]):
+    def _show_generation_invalid_dialog(self, display_path: str, generate_result: GenerationResult):
         from vcf_generator_lite.ui.windows.invalid_items_dialog import InvalidItemsDialog
 
         InvalidItemsDialog(
             self,
             display_path=display_path,
-            invalid_items=invalid_items,
+            invalid_items=generate_result.invalid_items,
+            completed=generate_result.completed,
             line_enter_listener=self._on_select_invalid_line,
         )
 
-    def on_generation_update_progress(self, processed: int, total: int, determinate: bool):
-        generation = self._require_generation()
-        if generation.generator.is_stopping:
+    def _schedule_progress_poll(self):
+        if self._progress_poll_id is None:
+            self._progress_poll_id = self.after(_PROGRESS_POLL_MS, self._poll_generation)
+
+    def _cancel_progress_poll(self):
+        if self._progress_poll_id is not None:
+            self.after_cancel(self._progress_poll_id)
+            self._progress_poll_id = None
+
+    def _poll_generation(self):
+        self._progress_poll_id = None
+        generation = self.current_generation
+        if generation is None:
             return
 
-        self.layout.set_progress_determinate(determinate)
-        if determinate:
-            self.layout.set_progress(processed, total)
+        generator = generation.generator
+        if not generator.is_stopping:
+            progress = generator.progress()
+            if progress != self._last_progress:
+                self._last_progress = progress
+                self.layout.set_progress_determinate(progress.determinate)
+                if progress.determinate:
+                    self.layout.set_progress(progress.processed, progress.total)
 
-    def on_generation_done(self, result: GenerationResult):
-        generation = self._require_generation()
-        self.current_generation = None
-        self.layout.set_generating(GenerationState.IDLE)
-        self.menu_bar.set_generating_state(state=GenerationState.IDLE)
-        self.update()
-
-        if not self.is_exiting:
-            self._show_generation_done_dialog(
-                display_path=str(generation.file),
-                generate_result=result,
-            )
+        result = generator.result
+        if result is None:
+            self._schedule_progress_poll()
         else:
-            self.destroy()
+            self._on_generation_finished(result)
 
-    def on_generation_result(self, result: GenerationResult):
-        generation = self._require_generation()
+    def _on_generation_finished(self, result: GenerationResult):
+        generation = self.current_generation
+        if generation is None:
+            return
+
+        self.current_generation = None
         try:
             generation.file_io.close()
         except OSError as e:
@@ -255,7 +284,17 @@ class VCFGeneratorLiteApp(EnhancedTk, MainMenuBar.Listener, MainLayout.Listener)
             if result.exception is None:
                 result = dataclasses.replace(result, exception=e)
 
-        self.after_idle(self.on_generation_done, result)
+        self.layout.set_generating(GenerationState.IDLE)
+        self.menu_bar.set_generating_state(state=GenerationState.IDLE)
+        self.update()
+
+        if self.exit_reason is None:
+            self._show_generation_done_dialog(
+                display_path=str(generation.file),
+                generate_result=result,
+            )
+        else:
+            self.destroy()
 
     def is_all_phone_formats_selected(self):
         return (self.selected_phone_detectors_ids & self.phone_detectors_ids) == self.phone_detectors_ids
@@ -264,11 +303,6 @@ class VCFGeneratorLiteApp(EnhancedTk, MainMenuBar.Listener, MainLayout.Listener)
         if detector_id not in self.phone_detectors_dict:
             raise ValueError(f"Unknown phone detector: {detector_id}")
         return detector_id in self.selected_phone_detectors_ids
-
-    def _require_generation(self) -> Generation:
-        if not self.current_generation:
-            raise RuntimeError("Invoke callback without generating.")
-        return self.current_generation
 
     def _on_select_invalid_line(self, item: InvalidItem):
         actual_line = search_line(self.layout.content_text, item.raw_content, near_row=item.row_position, strip=True)
@@ -281,4 +315,6 @@ class VCFGeneratorLiteApp(EnhancedTk, MainMenuBar.Listener, MainLayout.Listener)
 
     def _handle_sigint(self, sig_num: int, _frame: FrameType | None):
         if sig_num == signal.SIGINT:
+            if self.exit_reason is None:
+                self.exit_reason = ExitReason.INTERRUPTED
             self.on_exit()

@@ -22,19 +22,32 @@ def show_save_file_permission_denied_dialog(parent: Misc):
     )
 
 
+def _format_generation_detail(generate_result: GenerationResult) -> str:
+    return pgettext(
+        "dialog_generate_success.detail",
+        """Count: {count:n}
+Time elapsed: {time:.3f}s""",
+    ).format(
+        count=generate_result.saved_count,
+        time=generate_result.time_elapsed,
+    )
+
+
 def show_generation_success_dialog(parent: Misc, display_path: str, generate_result: GenerationResult):
     messagebox.showinfo(
         parent=parent,
         title=pgettext("dialog_generate_success.title", "Generation Successful"),
         message=pgettext("dialog_generate_success.message", "File exported to {path}.").format(path=display_path),
-        detail=pgettext(
-            "dialog_generate_success.detail",
-            """Count: {count:n}
-Time elapsed: {time:.3f}s""",
-        ).format(
-            count=generate_result.saved_count,
-            time=generate_result.time_elapsed,
-        ),
+        detail=_format_generation_detail(generate_result),
+    )
+
+
+def show_generation_stopped_dialog(parent: Misc, generate_result: GenerationResult):
+    messagebox.showinfo(
+        parent=parent,
+        title=pgettext("dialog_generate_stopped.title", "Generation Stopped"),
+        message=pgettext("dialog_generate_stopped.message", "Generation was stopped, the file is incomplete."),
+        detail=_format_generation_detail(generate_result),
     )
 
 

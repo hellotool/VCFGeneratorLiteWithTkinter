@@ -1,12 +1,11 @@
 import binascii
 import logging
 import time
-from collections.abc import Callable
 from concurrent.futures import FIRST_EXCEPTION, ThreadPoolExecutor, wait
 from contextlib import suppress
 from dataclasses import dataclass
 from io import StringIO
-from threading import Event, RLock, Thread
+from threading import RLock, Thread
 from typing import IO, override
 
 from vcf_generator_lite.core.contact_parser import parse_contact
@@ -30,6 +29,25 @@ class GenerationResult:
     exception: BaseException | None
     time_elapsed: float
     saved_count: int
+    completed: bool = False
+    """输入是否读完并且写入队列已排空到结束哨兵。
+
+    用户停止、写入异常都会让它保持 :const:`False`。
+    """
+
+
+@dataclass(frozen=True)
+class GenerationProgress:
+    """生成进度的不可变快照，供外部线程安全地读取。
+
+    :param processed: 已处理（成功或失败）的条目数
+    :param total: 总条目数，总数未知时无意义
+    :param determinate: 总数是否已知，未知时进度条应显示为循环进度
+    """
+
+    processed: int = 0
+    total: int = 0
+    determinate: bool = False
 
 
 @dataclass(frozen=False)
@@ -60,6 +78,8 @@ def serialize_to_vcard(contact: Contact):
 class VCFGeneratorTask(Thread):
     """在两个工作线程中并发地解析输入并写入 vCard。
 
+    进度以 :meth:`progress` 的快照对外暴露，由调用方（通常是 UI 线程）自行决定刷新频率。
+
     详情请参考 docs/dev/architecture/core.md
     """
 
@@ -69,13 +89,9 @@ class VCFGeneratorTask(Thread):
         output_io: IO[str],
         *,
         phone_rules: list[PhoneRule],
-        progress_listener: Callable[[int, int, bool], None] | None = None,
-        result_listener: Callable[[GenerationResult], None] | None = None,
         part_delimiter: str | None = None,
     ):
         super().__init__()
-        self._progress_listener = progress_listener
-        self._result_listener = result_listener
         self._input_io = input_io
         self._output_io = output_io
         self._phone_rules = phone_rules
@@ -86,10 +102,9 @@ class VCFGeneratorTask(Thread):
         self._invalid_items: list[InvalidItem] = []
 
         self._progress_lock = RLock()
-        self._progress_event = Event()
 
         self.__stopping: bool = False
-        self.__all_done: bool = False
+        self.__completed: bool = False
         # 使用 deque 会比原生的 queue 性能高
         self._write_queue: DequeQueue[str | None] = DequeQueue(10)
         self.result: GenerationResult | None = None
@@ -98,21 +113,28 @@ class VCFGeneratorTask(Thread):
     def is_stopping(self) -> bool:
         return self.__stopping
 
+    def progress(self) -> GenerationProgress:
+        with self._progress_lock:
+            progress = self._progress
+            return GenerationProgress(
+                processed=progress.processed,
+                total=progress.total,
+                determinate=progress.determinate,
+            )
+
     def stop(self):
         self.__stopping = True
         self._write_queue.shutdown()
-        self._progress_event.set()
 
     @override
     def run(self):
         _logger.info("Starting vcf generate task.")
         start_time = time.time()
-        with ThreadPoolExecutor(max_workers=3, thread_name_prefix="VCFGenerator") as pipeline_executor:
+        with ThreadPoolExecutor(max_workers=2, thread_name_prefix="VCFGenerator") as pipeline_executor:
             write_future = pipeline_executor.submit(self._write_output)
             parse_future = pipeline_executor.submit(self._parse_input)
-            notify_future = pipeline_executor.submit(self._notify_progress)
 
-            done, _ = wait([parse_future, write_future, notify_future], return_when=FIRST_EXCEPTION)
+            done, _ = wait([parse_future, write_future], return_when=FIRST_EXCEPTION)
             self.stop()
         end_time = time.time()
         time_elapsed = end_time - start_time
@@ -129,17 +151,13 @@ class VCFGeneratorTask(Thread):
                 exception = future_exception
                 _logger.error("An error occurred during VCF generation.", exc_info=exception)
 
-        self.result = result = GenerationResult(
+        self.result = GenerationResult(
             invalid_items=self._invalid_items,
             exception=exception,
             time_elapsed=time_elapsed,
             saved_count=self._progress.saved_count,
+            completed=self.__completed,
         )
-        if self._result_listener:
-            try:
-                self._result_listener(result)
-            except Exception:
-                _logger.exception("Result listener callback failed.")
 
     def _parse_input(self) -> None:
         try:
@@ -197,37 +215,23 @@ class VCFGeneratorTask(Thread):
                     raise
                 else:
                     self._finish_item(success=True)
+            self.__completed = True
         finally:
-            self.__all_done = True
-            self._progress_event.set()
             self._output_io.flush()
-
-    def _notify_progress(self):
-        if self._progress_listener is None:
-            return
-        while not self.__all_done or self._progress_event.is_set():
-            self._progress_event.wait()
-            self._progress_event.clear()
-            processed, total, determinate = self._progress.processed, self._progress.total, self._progress.determinate
-            _logger.debug("Notifying progress: processed %s, total %s, determinate %s", processed, total, determinate)
-            self._progress_listener(processed, total, determinate)
 
     def _skip_item(self):
         if not self._progress.determinate:
             return
         with self._progress_lock:
             self._progress.total -= 1
-        self._progress_event.set()
 
     def _finish_item(self, *, success: bool = True):
         with self._progress_lock:
             self._progress.processed += 1
             if success:
                 self._progress.saved_count += 1
-        self._progress_event.set()
 
     def _update_total(self, total: int):
         with self._progress_lock:
             self._progress.total = total
             self._progress.determinate = True
-        self._progress_event.set()
