@@ -201,7 +201,6 @@ class VCFGeneratorLiteApp(EnhancedTk, MainMenuBar.Listener, MainLayout.Listener)
             phone_rules=rules,
         )
         self.current_generation = Generation(generator=generator, file=file, file_io=file_io)
-        self._last_progress = None
         generator.start()
         self._schedule_progress_poll()
 
@@ -275,6 +274,7 @@ class VCFGeneratorLiteApp(EnhancedTk, MainMenuBar.Listener, MainLayout.Listener)
             return
 
         self.current_generation = None
+        self._last_progress = None
         try:
             generation.file_io.close()
         except OSError as e:
