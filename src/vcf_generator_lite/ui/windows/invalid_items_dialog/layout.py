@@ -23,7 +23,7 @@ class InvalidItemsLayout(VerticalDialogLayout):
         @abstractmethod
         def on_tree_view_enter(self, id_: int): ...
 
-    def __init__(self, parent: Misc, display_path: str, *, completed: bool, listener: Listener):
+    def __init__(self, parent: Misc, *, display_path: str, completed: bool, listener: Listener):
         super().__init__()
         self.display_path = display_path
         self.completed = completed

@@ -33,7 +33,12 @@ class InvalidItemsDialog(EnhancedDialog, InvalidItemsLayout.Listener):
         self.wm_size_pt(360, 320)
         self.wm_minsize_pt(225, 225)
 
-        self.layout = InvalidItemsLayout(self, self.display_path, completed=self.completed, listener=self)
+        self.layout = InvalidItemsLayout(
+            self,
+            display_path=self.display_path,
+            completed=self.completed,
+            listener=self,
+        )
         self.layout.set_invalid_items(self.invalid_items)
 
     @override
