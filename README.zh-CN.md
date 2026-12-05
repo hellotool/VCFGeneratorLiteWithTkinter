@@ -132,7 +132,7 @@ VCF 生成器 轻量版 是一款简单高效的桌面工具，可将联系人�
 自 v6.0.2 起，所有发布产物都在 GitHub 上签发构建溯源声明。无论您从何处下载，都可以用 GitHub CLI 核验该文件的构建来源（核验时需要访问 GitHub）：
 
 ```bash
-gh attestation verify -o hellotool --signer-workflow hellotool/VCFGeneratorLiteWithTkinter/.github/workflows/build.yml <下载文件>
+gh attestation verify -o hellotool --signer-workflow hellotool/VCFGeneratorLiteWithTkinter/.github/workflows/build.yml <已下载的文件路径>
 ```
 
 ## 使用方法

@@ -76,7 +76,7 @@
 ```bash
 gh attestation verify -o hellotool \
   --signer-workflow hellotool/VCFGeneratorLiteWithTkinter/.github/workflows/build.yml \
-  VCFGeneratorLite-v<version>-win-amd64-setup.exe
+  <已下载的文件路径>
 ```
 
 要点：

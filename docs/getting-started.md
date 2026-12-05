@@ -29,7 +29,7 @@
 ```bash
 gh attestation verify -o hellotool \
   --signer-workflow hellotool/VCFGeneratorLiteWithTkinter/.github/workflows/build.yml \
-  VCFGeneratorLite-v<应用版本>-win-amd64-setup.exe
+  <已下载的文件路径>
 ```
 
 校验通过说明文件与 GitHub 上记录的构建一致。若提示找不到声明，通常是两种情况之一：该文件属于 v6.0.2 之前的版本，或它的字节与发布时的产物不一致（例如被改写或下载中断）。
