@@ -202,7 +202,7 @@ class VCFGeneratorLiteApp(EnhancedTk, MainMenuBar.Listener, MainLayout.Listener)
         )
         self.current_generation = Generation(generator=generator, file=file, file_io=file_io)
         generator.start()
-        self._schedule_progress_poll()
+        self._poll_generation()
 
     def _get_selected_rules(self) -> list[PhoneRule]:
         return list(

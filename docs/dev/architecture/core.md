@@ -52,8 +52,6 @@ graph LR
 
 停止不等于失败，也不等于完成。`GenerationResult.completed` 记录本次运行是否真的跑完。只有输入读完、写入队列已排空到结束哨兵才为 `True`；被 `stop()` 打断或写入抛出异常时保持 `False`。上层据此区分“生成成功”和“生成已停止，文件不完整”。
 
-不能用 `is_stopping` 代替它：`run()` 在 `wait()` 返回后总会调用一次 `stop()`，结果阶段 `is_stopping` 恒为 `True`。
-
 ## 线程安全策略
 
 - **共享状态**：`_GenerationProgress` 中的计数器由单个 `RLock` 保护所有写操作。

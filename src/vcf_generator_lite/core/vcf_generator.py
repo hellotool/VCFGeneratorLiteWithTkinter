@@ -33,6 +33,10 @@ class GenerationResult:
     """输入是否读完并且写入队列已排空到结束哨兵。
 
     用户停止、写入异常都会让它保持 :const:`False`。
+
+    .. note::
+       不能改用 :attr:`VCFGeneratorTask.is_stopping` 判断：``run()`` 在 ``wait()``
+       返回后总会调用一次 :meth:`VCFGeneratorTask.stop`，出结果时它恒为 :const:`True`。
     """
 
 
