@@ -42,6 +42,13 @@ def get_args_parser() -> "ArgumentParser":
 
 
 def main():
+    try:
+        _main()
+    except KeyboardInterrupt:
+        sys.exit(130)
+
+
+def _main():
     from vcf_generator_lite.bootstrap import (
         launch,
         require_python,
@@ -71,7 +78,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except SystemExit:
-        sys.exit(1)
+    main()

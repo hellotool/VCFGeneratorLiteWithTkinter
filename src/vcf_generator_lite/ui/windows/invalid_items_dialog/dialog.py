@@ -16,11 +16,13 @@ class InvalidItemsDialog(EnhancedDialog, InvalidItemsLayout.Listener):
         *,
         display_path: str,
         invalid_items: list[InvalidItem],
+        completed: bool,
         line_enter_listener: Callable[[InvalidItem], None] | None = None,
     ):
         self._line_enter_listener: Callable[[InvalidItem], None] | None = line_enter_listener
         self.display_path = display_path
         self.invalid_items = invalid_items
+        self.completed = completed
         super().__init__(master)
 
     @override
@@ -31,7 +33,12 @@ class InvalidItemsDialog(EnhancedDialog, InvalidItemsLayout.Listener):
         self.wm_size_pt(360, 320)
         self.wm_minsize_pt(225, 225)
 
-        self.layout = InvalidItemsLayout(self, self.display_path, self)
+        self.layout = InvalidItemsLayout(
+            self,
+            display_path=self.display_path,
+            completed=self.completed,
+            listener=self,
+        )
         self.layout.set_invalid_items(self.invalid_items)
 
     @override

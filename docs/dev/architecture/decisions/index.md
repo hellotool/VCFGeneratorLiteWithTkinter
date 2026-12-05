@@ -17,6 +17,7 @@
 | [0009](./0009-platform-tiered-test-matrix-with-xvfb.md) | 测试矩阵按平台分层并在 Linux 上启用 Xvfb | 已采纳 | 2026-10-17 | `test.yml` 改为 `os × python-version`：Linux 全测 `3.12/3.13/3.14t`，Windows 与 macOS 只测最老与最新（排除 `3.13`），`fail-fast: false`；Linux 用 `xvfb-run -a` 包裹 `poe test`（缺 `Xvfb` 才安装）；不改 pytest 全局捕获模式，GUI 测试保持会话级单根窗口以避开 `每用例建根窗口 × --capture=fd` 的偶发 `TclError` |
 | [0010](./0010-poe-tasks-in-yaml-file.md) | Poe 任务文件改用 YAML 并移除 include 指针 | 已采纳 | 2026-10-24 | 任务定义迁到根目录 `poe_tasks.yml`，`executor` 写在文件内，删除 `pyproject.toml` 的 `[tool.poe]`；靠 poe 的约定名自动发现，代价是放弃 0003 的可发现性理由；首行声明 partial-poe schema 供编辑器校验 |
 | [0011](./0011-dependency-groups-include-basic.md) | 各依赖组自带 basic | 已采纳 | 2026-10-24 | `lint`/`test`/`build`/`docs`/`l10n` 均 include `basic`，任一功能组单独安装即可运行 poe；`dev` 仍聚合全部；CI 中现存的 `--group basic` 变为冗余但无害 |
+| [0012](./0012-completion-flag-vs-stop.md) | 用完成标记区分生成成功与停止 | 已采纳 | 2026-11-30 | `GenerationResult.completed` 记录写入侧是否排空到结束哨兵；停止保留已写部分、不回滚不换词汇；UI 结局对话框按 `completed` 分支，异常优先于无效行 |
 
 ## 风格
 

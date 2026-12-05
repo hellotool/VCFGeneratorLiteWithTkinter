@@ -167,9 +167,12 @@ def require_tkinter():
 
 def launch(*, quiet: int, verbose: int):
     from vcf_generator_lite.ui.windows.main_window import VCFGeneratorLiteApp
+    from vcf_generator_lite.ui.windows.main_window.states import ExitReason
 
     setup_logging(quiet=quiet, verbose=verbose)
     fix_home_env()
 
     app = VCFGeneratorLiteApp()
     app.mainloop()
+    if app.exit_reason is ExitReason.INTERRUPTED:
+        raise KeyboardInterrupt

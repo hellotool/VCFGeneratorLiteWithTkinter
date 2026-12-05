@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VCF Generator Lite 6.0.0\n"
 "Report-Msgid-Bugs-To: jesse205@qq.com\n"
-"POT-Creation-Date: 2026-10-25 12:13+0800\n"
+"POT-Creation-Date: 2026-11-30 23:15+0800\n"
 "PO-Revision-Date: 2026-10-11 22:10+0800\n"
 "Last-Translator: Jesse205 <jesse205@qq.com>\n"
 "Language: zh_Hans_CN\n"
@@ -328,48 +328,53 @@ msgctxt "widget_entry.menu_select_all"
 msgid "Select &All"
 msgstr "全选(&A)"
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/dialog.py:29
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/dialog.py:31
 msgctxt "dialog_invalid_items.title"
 msgid "vCard File Generation Complete"
 msgstr "生成 vCard 文件完成"
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:50
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:49
 #, python-brace-format
 msgctxt "dialog_invalid_items.message"
 msgid "File exported to {path}, invalid numbers have been ignored."
 msgstr "已导出文件到 {path}，异常的号码已被忽略。"
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:61
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:53
+msgctxt "dialog_invalid_items.message_stopped"
+msgid "Generation was stopped, the file is incomplete. Invalid numbers have been ignored."
+msgstr "生成已停止，文件不完整；异常的号码已被忽略。"
+
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:69
 msgctxt "dialog_invalid_items.label_invalid_numbers"
 msgid "Invalid numbers: "
 msgstr "异常的号码："
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:86
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:94
 msgctxt "dialog_invalid_items.heading_row"
 msgid "Position"
 msgstr "位置"
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:91
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:99
 msgctxt "dialog_invalid_items.heading_original"
 msgid "Original Content"
 msgstr "原始内容"
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:96
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:104
 msgctxt "dialog_invalid_items.heading_reason"
 msgid "Reason"
 msgstr "原因"
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:104
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:112
 msgctxt "dialog_invalid_items.cell_loading"
 msgid "Loading..."
 msgstr "加载中……"
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:120
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:128
 msgctxt "common.button_ok"
 msgid "OK"
 msgstr "确定"
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:135
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:143
 #, python-brace-format
 msgctxt "dialog_invalid_items.cell_row"
 msgid "Row {row}"
@@ -558,20 +563,9 @@ msgctxt "dialog_save_file_permission_denied.message"
 msgid "Permission denied, please grant permission again."
 msgstr "权限被拒，请授予权限后再试。"
 
-#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:28
-msgctxt "dialog_generate_success.title"
-msgid "Generation Successful"
-msgstr "生成成功"
-
-#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:29
+#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:27
 #, python-brace-format
-msgctxt "dialog_generate_success.message"
-msgid "File exported to {path}."
-msgstr "已导出文件到 {path}。"
-
-#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:31
-#, python-brace-format
-msgctxt "dialog_generate_success.detail"
+msgctxt "dialog_generate_result.detail"
 msgid ""
 "Count: {count:n}\n"
 "Time elapsed: {time:.3f}s"
@@ -579,27 +573,48 @@ msgstr ""
 "数量：{count:n} 个\n"
 "耗时：{time:.3f} 秒"
 
-#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:44
+#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:39
+msgctxt "dialog_generate_success.title"
+msgid "Generation Successful"
+msgstr "生成成功"
+
+#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:40
+#, python-brace-format
+msgctxt "dialog_generate_success.message"
+msgid "File exported to {path}."
+msgstr "已导出文件到 {path}。"
+
+#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:48
+msgctxt "dialog_generate_stopped.title"
+msgid "Generation Stopped"
+msgstr "生成已停止"
+
+#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:49
+msgctxt "dialog_generate_stopped.message"
+msgid "Generation was stopped, the file is incomplete."
+msgstr "生成已停止，文件不完整。"
+
+#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:57
 msgctxt "dialog_no_phone_formats_selected.title"
 msgid "No Phone Formats Selected"
 msgstr "未选择号码格式"
 
-#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:45
+#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:58
 msgctxt "dialog_no_phone_formats_selected.message"
 msgid "Please select at least one phone format."
 msgstr "请至少选择一种电话号码格式。"
 
-#: src/vcf_generator_lite/ui/windows/main_window/window.py:47
+#: src/vcf_generator_lite/ui/windows/main_window/window.py:48
 msgctxt "window_save_vcf.default_file_name"
 msgid "My Contacts.vcf"
 msgstr "我的联系人.vcf"
 
-#: src/vcf_generator_lite/ui/windows/main_window/window.py:148
+#: src/vcf_generator_lite/ui/windows/main_window/window.py:151
 msgctxt "window_save_vcf.title"
 msgid "Select File Save Location"
 msgstr "选择文件保存位置"
 
-#: src/vcf_generator_lite/ui/windows/main_window/window.py:151
+#: src/vcf_generator_lite/ui/windows/main_window/window.py:154
 msgctxt "window_save_vcf.label_type_vcf"
 msgid "vCard File (*.vcf)"
 msgstr "vCard 文件 (*.vcf)"

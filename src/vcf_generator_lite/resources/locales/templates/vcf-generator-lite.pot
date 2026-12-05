@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: VCF Generator Lite 6.0.3\n"
 "Report-Msgid-Bugs-To: Jesse205 <jesse205@qq.com>\n"
-"POT-Creation-Date: 2026-10-25 12:13+0800\n"
+"POT-Creation-Date: 2026-11-30 23:15+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -329,48 +329,53 @@ msgctxt "widget_entry.menu_select_all"
 msgid "Select &All"
 msgstr ""
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/dialog.py:29
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/dialog.py:31
 msgctxt "dialog_invalid_items.title"
 msgid "vCard File Generation Complete"
 msgstr ""
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:50
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:49
 #, python-brace-format
 msgctxt "dialog_invalid_items.message"
 msgid "File exported to {path}, invalid numbers have been ignored."
 msgstr ""
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:61
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:53
+msgctxt "dialog_invalid_items.message_stopped"
+msgid "Generation was stopped, the file is incomplete. Invalid numbers have been ignored."
+msgstr ""
+
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:69
 msgctxt "dialog_invalid_items.label_invalid_numbers"
 msgid "Invalid numbers: "
 msgstr ""
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:86
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:94
 msgctxt "dialog_invalid_items.heading_row"
 msgid "Position"
 msgstr ""
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:91
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:99
 msgctxt "dialog_invalid_items.heading_original"
 msgid "Original Content"
 msgstr ""
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:96
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:104
 msgctxt "dialog_invalid_items.heading_reason"
 msgid "Reason"
 msgstr ""
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:104
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:112
 msgctxt "dialog_invalid_items.cell_loading"
 msgid "Loading..."
 msgstr ""
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:120
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:128
 msgctxt "common.button_ok"
 msgid "OK"
 msgstr ""
 
-#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:135
+#: src/vcf_generator_lite/ui/windows/invalid_items_dialog/layout.py:143
 #, python-brace-format
 msgctxt "dialog_invalid_items.cell_row"
 msgid "Row {row}"
@@ -551,46 +556,56 @@ msgctxt "dialog_save_file_permission_denied.message"
 msgid "Permission denied, please grant permission again."
 msgstr ""
 
-#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:28
-msgctxt "dialog_generate_success.title"
-msgid "Generation Successful"
-msgstr ""
-
-#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:29
+#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:27
 #, python-brace-format
-msgctxt "dialog_generate_success.message"
-msgid "File exported to {path}."
-msgstr ""
-
-#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:31
-#, python-brace-format
-msgctxt "dialog_generate_success.detail"
+msgctxt "dialog_generate_result.detail"
 msgid ""
 "Count: {count:n}\n"
 "Time elapsed: {time:.3f}s"
 msgstr ""
 
-#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:44
+#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:39
+msgctxt "dialog_generate_success.title"
+msgid "Generation Successful"
+msgstr ""
+
+#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:40
+#, python-brace-format
+msgctxt "dialog_generate_success.message"
+msgid "File exported to {path}."
+msgstr ""
+
+#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:48
+msgctxt "dialog_generate_stopped.title"
+msgid "Generation Stopped"
+msgstr ""
+
+#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:49
+msgctxt "dialog_generate_stopped.message"
+msgid "Generation was stopped, the file is incomplete."
+msgstr ""
+
+#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:57
 msgctxt "dialog_no_phone_formats_selected.title"
 msgid "No Phone Formats Selected"
 msgstr ""
 
-#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:45
+#: src/vcf_generator_lite/ui/windows/main_window/message_boxes.py:58
 msgctxt "dialog_no_phone_formats_selected.message"
 msgid "Please select at least one phone format."
 msgstr ""
 
-#: src/vcf_generator_lite/ui/windows/main_window/window.py:47
+#: src/vcf_generator_lite/ui/windows/main_window/window.py:48
 msgctxt "window_save_vcf.default_file_name"
 msgid "My Contacts.vcf"
 msgstr ""
 
-#: src/vcf_generator_lite/ui/windows/main_window/window.py:148
+#: src/vcf_generator_lite/ui/windows/main_window/window.py:151
 msgctxt "window_save_vcf.title"
 msgid "Select File Save Location"
 msgstr ""
 
-#: src/vcf_generator_lite/ui/windows/main_window/window.py:151
+#: src/vcf_generator_lite/ui/windows/main_window/window.py:154
 msgctxt "window_save_vcf.label_type_vcf"
 msgid "vCard File (*.vcf)"
 msgstr ""
