@@ -13,6 +13,8 @@
 
 ## [未发布]
 
+## [6.0.4] - 2026-12-10
+
 ### 修复
 
 - 修复使用官方 Tk 8.6 在 X11 字体不缩放。
@@ -21,6 +23,10 @@
 - 修复以字体描述串配置样式字体的主题（如 Breeze）下计算列表行高时抛出异常的问题。
 - 修复用户停止生成后结果对话框仍显示“生成成功”的问题，现在会说明文件不完整。
 - 修复进程退出状态：`-V` 与 `-h` 返回 `0`，参数错误返回 `2`，启动阶段或主窗口运行期间按下 `Ctrl+C` 返回 `130`。
+
+### 变更
+
+- Windows 安装程序默认目录改为 `Hello Tool\VCF Generator Lite`，升级沿用原目录。
 
 ## [6.0.3] - 2026-10-25
 
@@ -432,7 +438,8 @@
 
 - 初始版本发布。
 
-[未发布]: https://gitee.com/hellotool/VCFGeneratorLiteWithTkinter/compare/v6.0.3...HEAD
+[未发布]: https://gitee.com/hellotool/VCFGeneratorLiteWithTkinter/compare/v6.0.4...HEAD
+[6.0.4]: https://gitee.com/hellotool/VCFGeneratorLiteWithTkinter/releases/tag/v6.0.4
 [6.0.3]: https://gitee.com/hellotool/VCFGeneratorLiteWithTkinter/releases/tag/v6.0.3
 [6.0.2]: https://gitee.com/hellotool/VCFGeneratorLiteWithTkinter/releases/tag/v6.0.2
 [6.0.1]: https://gitee.com/hellotool/VCFGeneratorLiteWithTkinter/releases/tag/v6.0.1

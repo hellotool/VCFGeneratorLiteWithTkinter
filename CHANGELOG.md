@@ -13,12 +13,20 @@ The logs in "Unreleased" are scattered across various language files and will be
 
 ## [Unreleased]
 
+## [6.0.4] - 2026-12-10
+
 ### Fixed
 
+- Fixed fonts not scaling on X11 with the official Tk 8.6.
+- Fixed scrollbars not scaling with older releases of the official Tk 8.6.
 - Fixed the missing separator between the warning header and the list content in the invalid lines dialog.
 - Fixed an exception when computing the list row height with themes that configure style fonts as font descriptions (e.g. Breeze).
-- Fixed the result dialog reporting "Generation Successful" after the user stopped generation; it now says the file is incomplete.
+- Fixed the result dialog reporting "Generation Successful" after the user stopped generation. It now says the file is incomplete.
 - Fixed the process exit status: `-V` and `-h` now exit with `0`, invalid arguments exit with `2`, and `Ctrl+C` during startup or while the main window is running exits with `130`.
+
+### Changed
+
+- The Windows installer now uses `Hello Tool\VCF Generator Lite` as its default directory. Upgrades keep the previous directory.
 
 ## [6.0.3] - 2026-10-25
 
@@ -430,7 +438,8 @@ The logs in "Unreleased" are scattered across various language files and will be
 
 - Initial release.
 
-[Unreleased]: https://github.com/hellotool/VCFGeneratorLiteWithTkinter/compare/v6.0.3...HEAD
+[Unreleased]: https://github.com/hellotool/VCFGeneratorLiteWithTkinter/compare/v6.0.4...HEAD
+[6.0.4]: https://github.com/hellotool/VCFGeneratorLiteWithTkinter/releases/tag/v6.0.4
 [6.0.3]: https://github.com/hellotool/VCFGeneratorLiteWithTkinter/releases/tag/v6.0.3
 [6.0.2]: https://github.com/hellotool/VCFGeneratorLiteWithTkinter/releases/tag/v6.0.2
 [6.0.1]: https://github.com/hellotool/VCFGeneratorLiteWithTkinter/releases/tag/v6.0.1
