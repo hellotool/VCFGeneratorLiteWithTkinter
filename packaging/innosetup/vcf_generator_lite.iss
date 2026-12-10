@@ -132,7 +132,7 @@ Source: "..\..\dist\vcf_generator_lite\*"; DestDir: "{app}"; Flags: ignoreversio
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 
 [Icons]
-Name: "{autoprograms}\{#cm:AppName}"; Filename: "{app}\{#AppExeName}"; Comment: "{cm:AppDescription}"
+Name: "{autoprograms}\{cm:AppName}"; Filename: "{app}\{#AppExeName}"; Comment: "{cm:AppDescription}"
 Name: "{autodesktop}\{cm:AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon; Comment: "{cm:AppDescription}"
 
 [Run]
