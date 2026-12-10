@@ -36,7 +36,7 @@ Built with Python and Tkinter for a native desktop application.
 ### Core Features
 
 - **Smart Parsing**: Auto-recognizes and parses `Name Phone Notes` format; multiple spaces merged automatically.
-- **Regional Support**: Covers phone number rules for Mainland China, Hong Kong, Macau, and Taiwan.
+- **Regional Support**: Covers phone number rules for the Chinese mainland, Hong Kong, Macau, and Taiwan.
 - **Editing Aids**: Built-in line numbers; one-click removal of cell quotes.
 - **Number Validation**: Filters invalid numbers and jumps to the offending line for quick fixes.
 - **Batch Export**: Merges all contacts into a single `.vcf` file.

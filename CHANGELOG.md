@@ -75,7 +75,7 @@ The logs in "Unreleased" are scattered across various language files and will be
 - Translated all CLI content.
 - Added more log output in verbose mode.
 - Added multi-region phone number format support.
-- Added support for phone number formats in China mainland, Hong Kong, Macau, and Taiwan.
+- Added support for phone number formats in the Chinese mainland, Hong Kong, Macau, and Taiwan.
 - Automatically save error logs on uncaught exceptions and guide users to report to developers.
 
 ### Fixed

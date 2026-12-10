@@ -205,7 +205,7 @@ msgstr "在 Windows 中，该组件在 Python 安装程序里名为 “tcl/tk an
 #: src/vcf_generator_lite/configs/phone_detectors.py:10
 msgctxt "phone_detector.china.mainland"
 msgid "Chinese mainland"
-msgstr "中国内地"
+msgstr "中国大陆"
 
 #: src/vcf_generator_lite/configs/phone_detectors.py:19
 msgctxt "phone_detector.china.hongkong"
